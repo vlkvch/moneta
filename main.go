@@ -25,10 +25,9 @@ func init() {
 
 func main() {
 	cacheDir, err := cacheDir()
-	if err != nil {
-		os.Exit(1)
+	if err == nil {
+		os.MkdirAll(cacheDir, 0755)
 	}
-	os.MkdirAll(cacheDir, 0755)
 
 	nbrb := NBRB{API_URL}
 	cache := Cache{cacheDir}

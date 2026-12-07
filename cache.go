@@ -31,6 +31,10 @@ func (c Cache) Get(currencyCode string) (Currency, error) {
 }
 
 func (c Cache) Save(cur Currency) error {
+	if c.CacheDir == "" {
+		return nil
+	}
+
 	cachePath := c.currencyCachePath(cur.Code)
 
 	cacheFile, err := os.OpenFile(cachePath, os.O_TRUNC|os.O_CREATE|os.O_WRONLY, 0644)
@@ -47,6 +51,10 @@ func (c Cache) Save(cur Currency) error {
 }
 
 func (c Cache) Valid(currencyCode string) bool {
+	if c.CacheDir == "" {
+		return false
+	}
+
 	cachePath := c.currencyCachePath(currencyCode)
 
 	cacheFile, err := os.Open(cachePath)
