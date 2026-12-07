@@ -20,6 +20,13 @@ Options:
 
 On the first run, data is fetched from the network and then cached on your disk.
 
+Examples:
+
+```shell-session
+$ moneta usd 100
+$ moneta 50 cny
+```
+
 ## Building
 
 ```shell-session
